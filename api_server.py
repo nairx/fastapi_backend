@@ -18,6 +18,11 @@ def get_products():
 def get_products(product_id:int):
     return products[product_id]
 
+@app.put("/api/products/{product_id}")
+def update_product(product_id:int,product:Product):
+    products[product_id]=product
+    return products[product_id]
+
 @app.post("/api/products")
 def create_product(product:Product):
     product_id = len(products)+1
