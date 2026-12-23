@@ -31,3 +31,8 @@ def create_product(product:Product):
         "id":product_id,
         "product":product
     }
+
+@app.delete("/api/products/{product_id}")
+def delete_product(product_id:int):
+    del products[product_id]
+    return products
