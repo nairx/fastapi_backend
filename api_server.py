@@ -1,0 +1,24 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+from fastapi.responses import JSONResponse
+
+app = FastAPI()
+
+class Product(BaseModel):
+    name:str
+    price:float
+
+products = {}
+
+@app.get("/api/products")
+def get_products():
+    return products
+
+@app.post("/api/products")
+def create_product(product:Product):
+    product_id = len(products)+1
+    products[product_id] = product
+    return {
+        "id":product_id,
+        "product":product
+    }
