@@ -14,6 +14,10 @@ products = {}
 def get_products():
     return products
 
+@app.get("/api/products/{product_id}")
+def get_products(product_id:int):
+    return products[product_id]
+
 @app.post("/api/products")
 def create_product(product:Product):
     product_id = len(products)+1
